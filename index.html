@@ -623,6 +623,49 @@
   .exam-group > summary span { font-size: 12.5px; color: var(--ink-soft); }
   .exam-group > summary em { font-style: normal; font-size: 12px; color: var(--teal); width: 100%; padding-left: 20px; }
   .exam-group > .card { margin: 0 12px 12px; }
+  /* 自動で詰める(最後のページが少しだけになるとき): 印刷と、枚数を見積もるための見えないコピー(.print-sim)の両方に */
+  .print-sim { position: absolute; left: -30000px; top: 0; width: 182mm; visibility: hidden; pointer-events: none; }
+  .print-sim .sheet { border: none; border-radius: 0; padding: 0; } .print-sim .no-print, .print-sim .ws-edit, .print-sim .ws-add, .print-sim .ws-mark, .print-sim .ws-correct, .print-sim .score-banner, .print-sim .controls { display: none !important; }
+  .print-sim .answer-sheet { display: block; margin-top: 0; }
+  .fit-note { display: block; font-size: 11.5px; color: var(--teal-dark); margin-top: 2px; }
+.print-sim.fit-1 .ws-item { padding: 8px 0 6px !important; }
+.print-sim.fit-1 .ws-sentence, .print-sim.fit-1 .ws-pieces { margin-top: 4px !important; margin-bottom: 4px !important; }
+.print-sim.fit-1 .ws-answer { margin-top: 0 !important; }
+.print-sim.fit-1 .ws-section-title { margin-top: 8px !important; }
+.print-sim.fit-1 .sheet-head { padding-bottom: 6px !important; }
+.print-sim.fit-1 .sheet-fields { margin: 6px 0 2px !important; }
+.print-sim.fit-2 .ws-item { padding: 6px 0 4px !important; }
+.print-sim.fit-2 .ws-sentence, .print-sim.fit-2 .ws-pieces { margin-top: 3px !important; margin-bottom: 3px !important; }
+.print-sim.fit-2 .ws-section-title { margin-top: 6px !important; }
+.print-sim.fit-2 .sheet-head { padding-bottom: 6px !important; }
+.print-sim.fit-2 .sheet-fields { margin: 6px 0 2px !important; }
+.print-sim.fit-2 #sheetItems, .print-sim.fit-2 #answerList { zoom: 0.94; }
+.print-sim.fit-3 .ws-item { padding: 5px 0 3px !important; }
+.print-sim.fit-3 .ws-sentence, .print-sim.fit-3 .ws-pieces { margin-top: 2px !important; margin-bottom: 2px !important; }
+.print-sim.fit-3 .ws-section-title { margin-top: 4px !important; }
+.print-sim.fit-3 .sheet-head { padding-bottom: 4px !important; }
+.print-sim.fit-3 .sheet-fields { margin: 4px 0 2px !important; }
+.print-sim.fit-3 #sheetItems, .print-sim.fit-3 #answerList { zoom: 0.88; }
+  @media print {
+    body.fit-1 .ws-item { padding: 8px 0 6px !important; }
+    body.fit-1 .ws-sentence, body.fit-1 .ws-pieces { margin-top: 4px !important; margin-bottom: 4px !important; }
+    body.fit-1 .ws-answer { margin-top: 0 !important; }
+    body.fit-1 .ws-section-title { margin-top: 8px !important; }
+    body.fit-1 .sheet-head { padding-bottom: 6px !important; }
+    body.fit-1 .sheet-fields { margin: 6px 0 2px !important; }
+    body.fit-2 .ws-item { padding: 6px 0 4px !important; }
+    body.fit-2 .ws-sentence, body.fit-2 .ws-pieces { margin-top: 3px !important; margin-bottom: 3px !important; }
+    body.fit-2 .ws-section-title { margin-top: 6px !important; }
+    body.fit-2 .sheet-head { padding-bottom: 6px !important; }
+    body.fit-2 .sheet-fields { margin: 6px 0 2px !important; }
+    body.fit-2 #sheetItems, body.fit-2 #answerList { zoom: 0.94; }
+    body.fit-3 .ws-item { padding: 5px 0 3px !important; }
+    body.fit-3 .ws-sentence, body.fit-3 .ws-pieces { margin-top: 2px !important; margin-bottom: 2px !important; }
+    body.fit-3 .ws-section-title { margin-top: 4px !important; }
+    body.fit-3 .sheet-head { padding-bottom: 4px !important; }
+    body.fit-3 .sheet-fields { margin: 4px 0 2px !important; }
+    body.fit-3 #sheetItems, body.fit-3 #answerList { zoom: 0.88; }
+  }
   .ws-add { display: inline-block; margin: 4px 0 10px; background: var(--panel); }
   .ws-editpanel { border: 1.5px dashed var(--teal); border-radius: 8px; padding: 8px 12px; margin: 0 0 14px; font-size: 12.5px; background: var(--teal-tint); }
   .ws-ep-head { font-weight: 700; margin-bottom: 4px; } .ws-ep-head span { font-weight: 400; margin-left: 6px; }
@@ -1170,6 +1213,7 @@
           <label class="opt-check"><input type="checkbox" id="printIncludeAnswers" checked> 解答ページを入れる</label>
           <label class="opt-check" id="printGuideTestLabel"><input type="checkbox" id="printGuideTestCheck" checked> 確認テストをつける</label>
           <label class="opt-check" id="printPointsLabel"><input type="checkbox" id="printPointsCheck" checked> 配点（100点満点）</label>
+          <label class="opt-check" id="printFitLabel"><input type="checkbox" id="printFitCheck" checked> 最後のページが少しだけになるときは、すき間と文字を少し詰めて枚数を減らす<span class="fit-note" id="printFitNote"></span></label>
           <label class="opt-check" id="printLandscapeLabel"><input type="checkbox" id="printLandscapeCheck"> 横向き・2段（文字の大きさはそのままで枚数を減らす。入試対策の章ごとのプリントは縦のまま）</label>
           <label class="opt-check"><input type="checkbox" id="printTeacherCheck"> 先生用（答えを赤字で記入）</label>
           <label class="opt-check" id="printExampleLabel"><input type="checkbox" id="printExampleCheck"> 各形式の最初の1問を例題にする（答えと着眼点つき）</label>
@@ -4558,6 +4602,73 @@ const printGlossSwitch = document.getElementById('printGlossSwitch');
 const printIncludeAnswers = document.getElementById('printIncludeAnswers');
 const printPointsCheck = document.getElementById('printPointsCheck');
 const printLandscapeCheck = document.getElementById('printLandscapeCheck');
+const printFitCheck = document.getElementById('printFitCheck');
+try { printFitCheck.checked = localStorage.getItem('printFit') !== '0'; } catch (e) { /* 保存できない環境 */ }
+// ---------- 自動で詰める ----------
+// A4(余白14mm)に印刷したときのページ数を、見えないコピーで見積もる。問題の最後のページ(解答ページを入れるときは
+// 解答の最後のページも)が少しだけ(35%未満)なら、すき間→文字の大きさの順に3段階まで詰めて、枚数が減る段階を使う
+const PRINT_PAGE_H = 269 * 96 / 25.4; // A4の高さ297mm - 上下の余白14mm×2
+function simPages(root) {
+  // root の中の、ページの途中で切らないまとまりを上から順に置いていく
+  const blocks = [];
+  const walk = el => {
+    [...el.children].forEach(c => {
+      const cs = getComputedStyle(c);
+      if (cs.display === 'none' || cs.position === 'absolute') return;
+      const unbreakable = /avoid/.test(cs.breakInside) || c.matches('.ws-item, .ws-passage, .ws-section-title, .ws-type-group, .sheet-head, .sheet-instr, li, tr, h2, h3, .ws-ans-item');
+      if (unbreakable || !c.children.length) blocks.push({ el: c, forceBefore: /page|always/.test(cs.breakBefore), forceAfter: /page|always/.test(cs.breakAfter) });
+      else walk(c);
+    });
+  };
+  walk(root);
+  const top0 = root.getBoundingClientRect().top;
+  let pages = 1, used = 0;
+  blocks.forEach((b, i) => {
+    const r = b.el.getBoundingClientRect();
+    const next = blocks[i + 1] ? blocks[i + 1].el.getBoundingClientRect().top : root.getBoundingClientRect().bottom;
+    const h = Math.max(r.height, next - r.top);
+    if (b.forceBefore && used > 0) { pages++; used = 0; }
+    if (used + h > PRINT_PAGE_H && used > 0) { pages++; used = 0; }
+    if (h > PRINT_PAGE_H) { pages += Math.floor(h / PRINT_PAGE_H); used = h % PRINT_PAGE_H; } else used += h;
+    if (b.forceAfter) { pages++; used = 0; }
+  });
+  if (used === 0 && pages > 1) { pages--; used = PRINT_PAGE_H; }
+  return { pages, fill: used / PRINT_PAGE_H, top0 };
+}
+function estimatePrint(level) {
+  const box = document.createElement('div');
+  box.className = `print-sim${level ? ` fit-${level}` : ''}`;
+  const sheet = document.getElementById('sheet').cloneNode(true);
+  sheet.removeAttribute('id');
+  const ans = sheet.querySelector('.answer-sheet');
+  const withAns = printIncludeAnswers.checked && answerSheet.classList.contains('include');
+  if (ans) ans.remove();
+  box.appendChild(sheet);
+  let ansBox = null;
+  if (withAns && ans) { ansBox = document.createElement('div'); ansBox.appendChild(ans); box.appendChild(ansBox); }
+  document.body.appendChild(box);
+  const q = simPages(sheet), a = ansBox ? simPages(ansBox) : null;
+  box.remove();
+  return { pages: q.pages + (a ? a.pages : 0), qFill: q.fill, aFill: a ? a.fill : 1 };
+}
+function autoFitPrint() {
+  const note = document.getElementById('printFitNote');
+  for (let n = 1; n <= 3; n++) document.body.classList.remove(`fit-${n}`);
+  if (note) note.textContent = '';
+  // 横向き2段・くり返しの印刷・解説つき(ページを固定している)は対象外
+  if (!printFitCheck.checked || document.body.classList.contains('print-2col') || document.body.classList.contains('multi-round') || printSource.kind === 'guide' || document.body.dataset.screen !== 'print') return;
+  const base = estimatePrint(0);
+  const thin = f => f < 0.35;
+  if (!thin(base.qFill) && !thin(base.aFill)) return;
+  for (let n = 1; n <= 3; n++) {
+    const e = estimatePrint(n);
+    if (e.pages < base.pages) {
+      document.body.classList.add(`fit-${n}`);
+      if (note) note.textContent = `→ 印刷のときだけ少し詰めます（約${base.pages}枚 → ${e.pages}枚）`;
+      return;
+    }
+  }
+}
 try { printLandscapeCheck.checked = localStorage.getItem('printLandscape') === '1'; } catch (e) { /* 保存できない環境 */ }
 // 横向き・2段: 1問が短いテストは右側の空きが埋まって枚数が減る。まとめの表など横に広い入試対策の章ごとのプリントは縦のまま
 function applyLandscape() {
@@ -10361,6 +10472,7 @@ function renderWorksheet() {
   addEditControls();
   addTestEditPanel();
   applyLandscape();
+  setTimeout(autoFitPrint, 0);
 }
 // 基礎文法: プリントの先頭の「ルール」(はじめはこれを見ながら解く)と、問題ごとの「→ ルール◯ を見よう」
 function basicRulesEl(list) {
@@ -10550,7 +10662,8 @@ window.addEventListener('beforeprint', () => { if (screenPrint.style.display !==
 window.addEventListener('afterprint', () => { roundsPrint.innerHTML = ''; document.body.classList.remove('multi-round'); });
 printNextRoundBtn.addEventListener('click', nextRound);
 printPointsCheck.addEventListener('change', renderWorksheet);
-printLandscapeCheck.addEventListener('change', () => { try { localStorage.setItem('printLandscape', printLandscapeCheck.checked ? '1' : '0'); } catch (e) { /* 保存できない環境 */ } applyLandscape(); });
+printFitCheck.addEventListener('change', () => { try { localStorage.setItem('printFit', printFitCheck.checked ? '1' : '0'); } catch (e) { /* 保存できない環境 */ } autoFitPrint(); });
+printLandscapeCheck.addEventListener('change', () => { try { localStorage.setItem('printLandscape', printLandscapeCheck.checked ? '1' : '0'); } catch (e) { /* 保存できない環境 */ } applyLandscape(); autoFitPrint(); });
 printGuideTestCheck.addEventListener('change', () => generateWorksheet(printSeed));
 printTeacherCheck.addEventListener('change', () => document.getElementById('sheet').classList.toggle('teacher', printTeacherCheck.checked));
 printRedCheck.addEventListener('change', renderWorksheet);
@@ -10610,6 +10723,7 @@ printIncludeAnswers.addEventListener('change', () => {
   renderPrintOptions();
   if (printSource.kind === 'guide') { renderWorksheet(); return; }
   answerSheet.classList.toggle('include', printIncludeAnswers.checked && !redSheetOn());
+  autoFitPrint();
 });
 
 
