@@ -627,6 +627,14 @@
   .print-sim { position: absolute; left: -30000px; top: 0; width: 182mm; visibility: hidden; pointer-events: none; }
   .print-sim .sheet { border: none; border-radius: 0; padding: 0; } .print-sim .no-print, .print-sim .ws-edit, .print-sim .ws-add, .print-sim .ws-mark, .print-sim .ws-correct, .print-sim .score-banner, .print-sim .controls { display: none !important; }
   .print-sim .answer-sheet { display: block; margin-top: 0; }
+  .print-sim .ws-passage { break-inside: auto; }
+  .print-sim .ws-exam-summary, .print-sim .ws-rules { break-after: page; }
+  .print-sim .fit-1 .ws-item { padding: 8px 0 6px !important; }
+  .print-sim .fit-1 .ws-sentence, .print-sim .fit-1 .ws-pieces { margin-top: 4px !important; margin-bottom: 4px !important; }
+  .print-sim .fit-1 .ws-answer { margin-top: 0 !important; }
+  .print-sim .fit-1 .ws-section-title { margin-top: 8px !important; }
+  .print-sim .fit-1 .sheet-head { padding-bottom: 6px !important; }
+  .print-sim .fit-1 .sheet-fields { margin: 6px 0 2px !important; }
   .fit-note { display: block; font-size: 11.5px; color: var(--teal-dark); margin-top: 2px; }
 .print-sim.fit-1 .ws-item { padding: 8px 0 6px !important; }
 .print-sim.fit-1 .ws-sentence, .print-sim.fit-1 .ws-pieces { margin-top: 4px !important; margin-bottom: 4px !important; }
@@ -639,32 +647,32 @@
 .print-sim.fit-2 .ws-section-title { margin-top: 6px !important; }
 .print-sim.fit-2 .sheet-head { padding-bottom: 6px !important; }
 .print-sim.fit-2 .sheet-fields { margin: 6px 0 2px !important; }
-.print-sim.fit-2 #sheetItems, .print-sim.fit-2 #answerList { zoom: 0.94; }
+.print-sim.fit-2 .sheet-items, .print-sim.fit-2 .answer-list { zoom: 0.94; }
 .print-sim.fit-3 .ws-item { padding: 5px 0 3px !important; }
 .print-sim.fit-3 .ws-sentence, .print-sim.fit-3 .ws-pieces { margin-top: 2px !important; margin-bottom: 2px !important; }
 .print-sim.fit-3 .ws-section-title { margin-top: 4px !important; }
 .print-sim.fit-3 .sheet-head { padding-bottom: 4px !important; }
 .print-sim.fit-3 .sheet-fields { margin: 4px 0 2px !important; }
-.print-sim.fit-3 #sheetItems, .print-sim.fit-3 #answerList { zoom: 0.88; }
+.print-sim.fit-3 .sheet-items, .print-sim.fit-3 .answer-list { zoom: 0.88; }
   @media print {
-    body.fit-1 .ws-item { padding: 8px 0 6px !important; }
-    body.fit-1 .ws-sentence, body.fit-1 .ws-pieces { margin-top: 4px !important; margin-bottom: 4px !important; }
-    body.fit-1 .ws-answer { margin-top: 0 !important; }
-    body.fit-1 .ws-section-title { margin-top: 8px !important; }
-    body.fit-1 .sheet-head { padding-bottom: 6px !important; }
-    body.fit-1 .sheet-fields { margin: 6px 0 2px !important; }
-    body.fit-2 .ws-item { padding: 6px 0 4px !important; }
-    body.fit-2 .ws-sentence, body.fit-2 .ws-pieces { margin-top: 3px !important; margin-bottom: 3px !important; }
-    body.fit-2 .ws-section-title { margin-top: 6px !important; }
-    body.fit-2 .sheet-head { padding-bottom: 6px !important; }
-    body.fit-2 .sheet-fields { margin: 6px 0 2px !important; }
-    body.fit-2 #sheetItems, body.fit-2 #answerList { zoom: 0.94; }
-    body.fit-3 .ws-item { padding: 5px 0 3px !important; }
-    body.fit-3 .ws-sentence, body.fit-3 .ws-pieces { margin-top: 2px !important; margin-bottom: 2px !important; }
-    body.fit-3 .ws-section-title { margin-top: 4px !important; }
-    body.fit-3 .sheet-head { padding-bottom: 4px !important; }
-    body.fit-3 .sheet-fields { margin: 4px 0 2px !important; }
-    body.fit-3 #sheetItems, body.fit-3 #answerList { zoom: 0.88; }
+    .fit-1 .ws-item { padding: 8px 0 6px !important; }
+    .fit-1 .ws-sentence, .fit-1 .ws-pieces { margin-top: 4px !important; margin-bottom: 4px !important; }
+    .fit-1 .ws-answer { margin-top: 0 !important; }
+    .fit-1 .ws-section-title { margin-top: 8px !important; }
+    .fit-1 .sheet-head { padding-bottom: 6px !important; }
+    .fit-1 .sheet-fields { margin: 6px 0 2px !important; }
+    .fit-2 .ws-item { padding: 6px 0 4px !important; }
+    .fit-2 .ws-sentence, .fit-2 .ws-pieces { margin-top: 3px !important; margin-bottom: 3px !important; }
+    .fit-2 .ws-section-title { margin-top: 6px !important; }
+    .fit-2 .sheet-head { padding-bottom: 6px !important; }
+    .fit-2 .sheet-fields { margin: 6px 0 2px !important; }
+    .fit-2 .sheet-items, .fit-2 .answer-list { zoom: 0.94; }
+    .fit-3 .ws-item { padding: 5px 0 3px !important; }
+    .fit-3 .ws-sentence, .fit-3 .ws-pieces { margin-top: 2px !important; margin-bottom: 2px !important; }
+    .fit-3 .ws-section-title { margin-top: 4px !important; }
+    .fit-3 .sheet-head { padding-bottom: 4px !important; }
+    .fit-3 .sheet-fields { margin: 4px 0 2px !important; }
+    .fit-3 .sheet-items, .fit-3 .answer-list { zoom: 0.88; }
   }
   .ws-add { display: inline-block; margin: 4px 0 10px; background: var(--panel); }
   .ws-editpanel { border: 1.5px dashed var(--teal); border-radius: 8px; padding: 8px 12px; margin: 0 0 14px; font-size: 12.5px; background: var(--teal-tint); }
@@ -834,6 +842,12 @@
     .ws-ans-page.include { display: block !important; break-before: page; page-break-before: always; border: none; background: none; padding: 0; margin: 0; }
     .guide-paged .ws-ans-page + .ws-qpage { break-before: page; page-break-before: always; }
     .print-box { display: inline-block; }
+    /* 長い長文は、ページの途中からでも始める(長文がまるごと次のページに送られて、前のページがほとんど空になるのを防ぐ)。段落・表は切らない */
+    .ws-passage { break-inside: auto; page-break-inside: auto; }
+    .ws-passage p, .ws-passage table, .ws-passage .ws-notes, .ws-passage .ws-speed { break-inside: avoid; page-break-inside: avoid; }
+    .ws-passage-title { break-after: avoid; page-break-after: avoid; }
+    /* 解き方プリント: 1ページから少しだけはみ出すページは縮めて1ページに */
+    .hw-page.hw-z94 { zoom: 0.94; } .hw-page.hw-z88 { zoom: 0.88; } .hw-page.hw-z82 { zoom: 0.82; } .hw-page.hw-z76 { zoom: 0.76; }
     body.print-2col #sheetItems, body.print-2col #answerList { column-count: 2; column-gap: 10mm; column-rule: 1px solid #ccc; }
     body.print-2col .ws-section-title, body.print-2col .ws-type-group { break-after: avoid; }
     .ws-boxes.print-box { display: flex; }
@@ -1249,7 +1263,7 @@
         </div>
       </div>
       <p class="sheet-instr" id="sheetInstr"></p>
-      <div id="sheetItems"></div>
+      <div id="sheetItems" class="sheet-items"></div>
       <div class="score-banner" id="printScoreBanner" style="display:none;"></div>
       <div class="controls no-print" style="margin-top:16px;">
         <button class="btn btn-primary" id="printCheckBtn">画面でこたえ合わせ</button>
@@ -1258,7 +1272,7 @@
       </div>
       <div class="answer-sheet" id="answerSheet">
         <h2 id="answerSheetTitle"></h2>
-        <div id="answerList"></div>
+        <div id="answerList" class="answer-list"></div>
       </div>
     </div>
     <div id="roundsPrint"></div>
@@ -4615,9 +4629,11 @@ function simPages(root) {
     [...el.children].forEach(c => {
       const cs = getComputedStyle(c);
       if (cs.display === 'none' || cs.position === 'absolute') return;
-      const unbreakable = /avoid/.test(cs.breakInside) || c.matches('.ws-item, .ws-passage, .ws-section-title, .ws-type-group, .sheet-head, .sheet-instr, li, tr, h2, h3, .ws-ans-item');
-      if (unbreakable || !c.children.length) blocks.push({ el: c, forceBefore: /page|always/.test(cs.breakBefore), forceAfter: /page|always/.test(cs.breakAfter) });
-      else walk(c);
+      if (c.matches('.ws-passage')) { walk(c); return; } // 長文は印刷では段落ごとに切れる
+      const fb = /page|always/.test(cs.breakBefore), fa = /page|always/.test(cs.breakAfter);
+      const unbreakable = /avoid/.test(cs.breakInside) || c.matches('.ws-item, p, table, .ws-section-title, .ws-type-group, .sheet-head, .sheet-instr, li, tr, h2, h3, .ws-ans-item');
+      if (unbreakable || !c.children.length) blocks.push({ el: c, forceBefore: fb, forceAfter: fa });
+      else { const k = blocks.length; walk(c); if (blocks[k]) blocks[k].forceBefore = blocks[k].forceBefore || fb; if (fa && blocks.length > k) blocks[blocks.length - 1].forceAfter = true; }
     });
   };
   walk(root);
@@ -4640,6 +4656,7 @@ function estimatePrint(level) {
   box.className = `print-sim${level ? ` fit-${level}` : ''}`;
   const sheet = document.getElementById('sheet').cloneNode(true);
   sheet.removeAttribute('id');
+  sheet.classList.add('print-like');
   const ans = sheet.querySelector('.answer-sheet');
   const withAns = printIncludeAnswers.checked && answerSheet.classList.contains('include');
   if (ans) ans.remove();
@@ -4658,9 +4675,16 @@ function autoFitPrint() {
   // 横向き2段・くり返しの印刷・解説つき(ページを固定している)は対象外
   if (!printFitCheck.checked || document.body.classList.contains('print-2col') || document.body.classList.contains('multi-round') || printSource.kind === 'guide' || document.body.dataset.screen !== 'print') return;
   const base = estimatePrint(0);
-  const thin = f => f < 0.35;
+  // すき間を詰めるだけ(文字の大きさはそのまま)で枚数が減るなら、いつでも詰める。文字を小さくするのは最後のページが半分未満のときだけ
+  const e1 = estimatePrint(1);
+  if (e1.pages < base.pages) {
+    document.body.classList.add('fit-1');
+    if (note) note.textContent = `→ 印刷のときだけ少し詰めます（約${base.pages}枚 → ${e1.pages}枚）`;
+    return;
+  }
+  const thin = f => f < 0.5;
   if (!thin(base.qFill) && !thin(base.aFill)) return;
-  for (let n = 1; n <= 3; n++) {
+  for (let n = 2; n <= 3; n++) {
     const e = estimatePrint(n);
     if (e.pages < base.pages) {
       document.body.classList.add(`fit-${n}`);
@@ -9466,8 +9490,17 @@ function fitRoundToPages(copy) {
     clone.classList.remove('include');
     clone.style.display = 'block';
     const h = measureHeight(clone);
-    if (h > limit) node.style.zoom = Math.max(0.6, Math.floor(limit / h * 100) / 100);
-    if (h * 0.6 > limit) roundOverflow = true;
+    // 6割まで縮めれば1ページに入るときは縮める(3%の余裕をもたせる)。
+    // 6割でも入らないときは、どうせ何ページかになるので、同じ枚数のままで字をできるだけ大きくして、ページを使い切る
+    if (h * 0.6 <= limit * 0.97) { if (h > limit * 0.97) node.style.zoom = Math.floor(limit / h * 0.97 * 100) / 100; }
+    // 6割でほんの少し(1割ほど)はみ出すだけなら、55%まで縮めて1ページに収める(次のページに1問だけこぼれるのを防ぐ)
+    else if (h * 0.55 <= limit * 0.97) node.style.zoom = Math.floor(limit / h * 0.97 * 100) / 100;
+    else {
+      const pages = Math.ceil(h * 0.6 / limit);
+      const z = Math.min(1, pages * limit / h * 0.82); // 問題はページの途中で切れないので、すき間のぶん余裕をもたせる
+      if (z < 1) node.style.zoom = Math.max(0.6, Math.floor(z * 100) / 100);
+      roundOverflow = true;
+    }
   };
   if (ans) ans.classList.add('round-a');
   fit(q, ROUND_PAGE_LIMIT);
@@ -11836,6 +11869,33 @@ function renderHowtoWorksheet() {
     ${u.practice.map((pr, i) => `<div class="hw-ansblock"><b>実践問題 ${i + 1}</b>　答え：<b>${pr.answer}</b><div>${pr.explanation || ''}</div>${ja(`p${i}`)}</div>`).join('')}
   </div>`;
   sheetItems.innerHTML = page1 + page2 + page3 + (printIncludeAnswers.checked ? page4 : '');
+  setTimeout(fitHowtoPages, 0);
+}
+// 解き方プリントは1ページずつ区切って印刷する。1ページから少しだけ(3割5分まで)はみ出すページは、そのページだけ縮めて1ページに収める
+function fitHowtoPages() {
+  const pages = [...sheetItems.querySelectorAll('.hw-page')];
+  pages.forEach(pg => pg.classList.remove('hw-z94', 'hw-z88', 'hw-z82', 'hw-z76'));
+  if (!printFitCheck.checked || !pages.length) return;
+  const box = document.createElement('div');
+  box.className = 'print-sim';
+  const copy = document.getElementById('sheet').cloneNode(true);
+  copy.removeAttribute('id');
+  copy.classList.add('print-like');
+  const ans = copy.querySelector('.answer-sheet'); if (ans) ans.remove();
+  box.appendChild(copy);
+  document.body.appendChild(box);
+  const simEls = [...copy.querySelectorAll('.hw-page')];
+  const headH = simEls[0] ? simEls[0].getBoundingClientRect().top - copy.getBoundingClientRect().top : 0;
+  const heights = simEls.map((pg, i) => pg.getBoundingClientRect().height + (i === 0 ? headH : 0));
+  box.remove();
+  heights.forEach((h, i) => {
+    const r = h / PRINT_PAGE_H;
+    if (r <= 1 || r > 1.35) return;
+    // 解答・解説のページは、もう少し小さくしてもよい
+    const steps = [[0.94, 'hw-z94'], [0.88, 'hw-z88'], [0.82, 'hw-z82'], ...(pages[i].classList.contains('hw-answers') ? [[0.76, 'hw-z76']] : [])];
+    const z = steps.find(([k]) => r * k <= 0.98);
+    if (z) pages[i].classList.add(z[1]);
+  });
 }
 function renderHowtoList() {
   howtoList.innerHTML = '';
